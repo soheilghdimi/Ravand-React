@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f2f5f7;
+  --foreground: #202b38;
+  --muted-foreground: #718096;
+  --border: #e2e8ed;
+  --primary: #00a6a6;
+  --primary-strong: #008b8b;
+  --primary-soft: #e4f7f6;
+  --accent: #4dd0c8;
+  --surface: #ffffff;
+  --surface-soft: #f7fafb;
+  --sidebar: #202b38;
+  --sidebar-muted: #aab7c4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-muted: var(--surface-soft);
+  --color-border: var(--border);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-muted: var(--sidebar-muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: customFont, sans-serif;
+  font-size: 14px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+::selection {
+  background: #b9eeea;
+  color: #123b43;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+tbody tr {
+  transition: background-color 180ms ease;
+}
+tbody tr:hover {
+  background-color: #f1f8f8;
+}
+
+@page print-a4 {
+  size: A4;
+  margin: 14mm;
+}
+@page print-a5 {
+  size: A5;
+  margin: 10mm;
+}
+@page print-thermal58 {
+  margin: 3mm;
+}
+@page print-thermal80 {
+  margin: 4mm;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #service-announcement-print,
+  #service-announcement-print * {
+    visibility: visible !important;
+  }
+  #service-announcement-print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    max-width: none !important;
+    padding: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    page: print-a4;
+  }
+  #service-announcement-print[data-print-size="a5"] {
+    page: print-a5;
+  }
+  #service-announcement-print[data-print-size="thermal58"] {
+    page: print-thermal58;
+    width: 52mm;
+    font-size: 9px;
+  }
+  #service-announcement-print[data-print-size="thermal80"] {
+    page: print-thermal80;
+    width: 72mm;
+    font-size: 10px;
+  }
+  #service-announcement-print table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  #service-announcement-print th,
+  #service-announcement-print td {
+    border: 1px solid #555;
+    padding: 7px 5px;
+  }
+  #service-announcement-print thead,
+  #service-announcement-print tfoot {
+    font-weight: 700;
+  }
+  #service-announcement-print[data-print-size^="thermal"] table {
+    font-size: 8px;
+  }
+  #service-announcement-print[data-print-size^="thermal"] th,
+  #service-announcement-print[data-print-size^="thermal"] td {
+    padding: 3px 2px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@font-face {
+  font-family: customFont;
+  src: url("../assets/Shabnam-FD.ttf") format("truetype");
+  font-display: swap;
+}
